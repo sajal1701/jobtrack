@@ -229,6 +229,7 @@ async function main() {
   const submitApplication = () => handlers['application-form:submit']({preventDefault() {}, currentTarget: applicationForm});
   focusedId = 'notes';
   const pendingSave = submitApplication();
+  assert.equal(applicationForm.attributes['aria-busy'], 'true');
   assert.equal(node('save-button').disabled, true);
   assert.equal(node('save-button').textContent, 'Saving…');
   assert.equal(createPayload.follow_up_date, null);
@@ -236,6 +237,7 @@ async function main() {
   assert.equal(createRequests, 1);
   resolveCreate({ok: false, status: 500, json: async () => ({detail: 'Could not save application.'})});
   await pendingSave;
+  assert.equal(applicationForm.attributes['aria-busy'], 'false');
   assert.equal(focusedId, 'notes');
   assert.equal(applicationForm.values.company, 'New Company');
   assert.equal(node('notice').textContent, 'Could not save application.');
@@ -245,6 +247,7 @@ async function main() {
   assert.equal(createRequests, 2);
   resolveCreate({ok: true, status: 201, json: async () => ({id: 2})});
   await retriedSave;
+  assert.equal(applicationForm.attributes['aria-busy'], 'false');
   assert.equal(focusedId, 'company');
   assert.deepEqual(applicationForm.values, {});
   assert.equal(node('notice').textContent, 'Application saved.');

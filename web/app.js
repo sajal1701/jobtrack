@@ -165,6 +165,7 @@ byId("application-form").addEventListener("submit", async (event) => {
   if (button.disabled) return;
   const values = Object.fromEntries(new FormData(form));
   values.follow_up_date = values.follow_up_date || null;
+  form.setAttribute("aria-busy", "true");
   button.disabled = true;
   button.textContent = "Saving…";
   let saved = false;
@@ -178,7 +179,11 @@ byId("application-form").addEventListener("submit", async (event) => {
   } catch (error) {
     notify(saved ? "Application saved, but the list could not refresh. Use Refresh to reload applications." : error.message, true);
   }
-  finally { button.disabled = false; button.textContent = "Save application"; }
+  finally {
+    form.setAttribute("aria-busy", "false");
+    button.disabled = false;
+    button.textContent = "Save application";
+  }
 });
 
 let debounce;
