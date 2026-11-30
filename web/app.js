@@ -97,6 +97,7 @@ async function load() {
   }
   for (const application of applications) {
     const card = element("article", undefined, "application-card");
+    card.setAttribute("aria-label", `${application.role} at ${application.company}`);
     const top = element("div", undefined, "card-top");
     const heading = element("div");
     heading.append(element("h3", application.company), element("p", application.role));
