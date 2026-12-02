@@ -149,6 +149,7 @@ async function load() {
         await request(`/api/applications/${application.id}`, { method: "DELETE" });
         deleted = true;
         card.remove();
+        byId("search").focus();
         await load();
         notify("Application deleted.");
       } catch (error) {

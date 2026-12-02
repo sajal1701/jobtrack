@@ -277,11 +277,13 @@ async function main() {
   assert.equal(roleLink.href, 'https://example.com/jobs/1');
   assert.equal(roleLink.target, '_blank');
   assert.equal(roleLink.rel, 'noopener noreferrer');
+  focusedId = 'delete-button';
   confirmDelete = false;
   await remove.events.click();
   assert.equal(confirmationMessages.at(-1),
     'Delete the application for Engineer at Private Company? This cannot be undone.');
   assert.equal(deleteRequests, 0);
+  assert.equal(focusedId, 'delete-button');
   confirmDelete = true;
   const pendingDelete = remove.events.click();
   assert.equal(remove.disabled, true);
@@ -293,6 +295,7 @@ async function main() {
   assert.equal(remove.disabled, false);
   assert.equal(remove.textContent, 'Delete');
   assert.equal(node('notice').textContent, 'Could not delete application.');
+  assert.equal(focusedId, 'delete-button');
   assert.equal(node('applications').children.length, 1);
   const retryDelete = remove.events.click();
   assert.equal(deleteRequests, 2);
@@ -301,18 +304,21 @@ async function main() {
   resolveDelete({ok: true, status: 204});
   await retryDelete;
   assert.equal(node('notice').textContent, 'Application deleted.');
+  assert.equal(focusedId, 'search');
   assert.equal(node('total').textContent, 0);
   emptyList = false;
   total = 1;
   await vm.runInContext('load()', context);
   const deletedCard = node('applications').children[0];
   const secondRemove = deletedCard.children.at(-1).children.at(-1);
+  focusedId = 'second-delete-button';
   const deleteWithFailedRefresh = secondRemove.events.click();
   failList = true;
   resolveDelete({ok: true, status: 204});
   await deleteWithFailedRefresh;
   assert.equal(node('applications').children.includes(deletedCard), false);
   assert.equal(secondRemove.disabled, true);
+  assert.equal(focusedId, 'search');
   assert.equal(secondRemove.textContent, 'Deleted');
   assert.equal(node('notice').textContent,
     'Application deleted, but the list could not refresh. Use Refresh to reload applications.');
