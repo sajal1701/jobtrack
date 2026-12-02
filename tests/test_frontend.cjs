@@ -197,6 +197,7 @@ async function main() {
   handlers['toggle-password:click']();
   await handlers['auth-form:submit']({preventDefault() {}, currentTarget: form, submitter: {value: 'register'}});
   assert.equal(authRequests.at(-1), '/api/auth/register');
+  assert.equal(focusedId, 'company');
   assert.equal(password.type, 'password');
   assert.equal(node('toggle-password').attributes['aria-pressed'], 'false');
   assert.equal(node('tracker').hidden, false);
@@ -462,8 +463,10 @@ async function main() {
   assert.equal(node('notice').textContent, 'Applications refreshed.');
   assert.equal(node('refresh').disabled, false);
   assert.equal(node('refresh').textContent, 'Refresh');
+  focusedId = 'logout';
   networkFailure = true;
   await handlers['logout:click']();
+  assert.equal(focusedId, 'logout');
   assert.equal(node('notice').textContent, connectionMessage);
   assert.equal(node('tracker').hidden, false);
   assert.equal(node('account-name').textContent, 'Signed in as alice');
@@ -497,6 +500,7 @@ async function main() {
   await new Promise(resolve => setTimeout(resolve, 250));
   assert.equal(listRequests.length, requestsBeforeLogout);
   assert.equal(node('notice').textContent, 'Signed out.');
+  assert.equal(focusedId, 'auth-username');
   assert.equal(node('logout').disabled, false);
   assert.equal(node('logout').textContent, 'Sign out');
   assert.equal(node('application-summary').textContent, '');

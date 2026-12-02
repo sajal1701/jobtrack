@@ -295,6 +295,7 @@ byId("auth-form").addEventListener("submit", async (event) => {
     });
     form.reset();
     showAccount(user);
+    byId("company").focus();
     await load();
     notify("Signed in.");
   } catch (error) { notify(error.message, true); }
@@ -313,6 +314,7 @@ byId("logout").addEventListener("click", async () => {
   try {
     await request("/api/auth/logout", { method: "POST" });
     showAccount(null);
+    byId("auth-username").focus();
     notify("Signed out.");
   } catch (error) { notify(error.message, true); }
   finally { button.disabled = false; button.textContent = "Sign out"; }
