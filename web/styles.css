@@ -10,3 +10,8 @@
 .card-top select{flex-shrink:0}
 .section-top{flex-wrap:wrap}
 .section-top>div:last-child{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Allow long usernames and the sign-out button to fit on small screens. */
+.account-bar{flex-wrap:wrap;gap:12px}
+#account-name{min-width:0;overflow-wrap:anywhere;flex:1 1 180px}
+.account-bar button{flex-shrink:0}
