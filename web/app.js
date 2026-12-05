@@ -58,7 +58,10 @@ function followUpLabel(application, now = new Date()) {
   const date = application.follow_up_date;
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
   const active = !["offer", "rejected"].includes(application.status);
-  const urgency = active && date <= today ? (date === today ? " — Today" : " — Overdue") : "";
+  const nextDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const tomorrow = `${nextDay.getFullYear()}-${String(nextDay.getMonth() + 1).padStart(2, "0")}-${String(nextDay.getDate()).padStart(2, "0")}`;
+  const urgency = !active ? "" : date < today ? " — Overdue"
+    : date === today ? " — Today" : date === tomorrow ? " — Tomorrow" : "";
   return `Follow up: ${date}${urgency}`;
 }
 

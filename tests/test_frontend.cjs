@@ -112,10 +112,15 @@ async function main() {
   assert.equal(followUp(null), 'No follow-up date');
   assert.equal(followUp('2026-11-10'), 'Follow up: 2026-11-10 — Overdue');
   assert.equal(followUp('2026-11-11'), 'Follow up: 2026-11-11 — Today');
-  assert.equal(followUp('2026-11-12'), 'Follow up: 2026-11-12');
+  assert.equal(followUp('2026-11-12'), 'Follow up: 2026-11-12 — Tomorrow');
+  assert.equal(followUp('2026-11-13'), 'Follow up: 2026-11-13');
+  assert.equal(vm.runInContext(
+    'followUpLabel({follow_up_date: "2027-01-01", status: "applied"}, new Date(2026, 11, 31, 23, 30))', context),
+    'Follow up: 2027-01-01 — Tomorrow');
   for (const status of ['offer', 'rejected']) {
     assert.equal(followUp('2026-11-10', status), 'Follow up: 2026-11-10');
     assert.equal(followUp('2026-11-11', status), 'Follow up: 2026-11-11');
+    assert.equal(followUp('2026-11-12', status), 'Follow up: 2026-11-12');
   }
   await new Promise(setImmediate);
   assert.equal(node('tracker').hidden, true);
