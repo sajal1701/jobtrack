@@ -7,7 +7,7 @@ you left off after closing the app.
 ## What you can do
 
 - Save a company, role, job link, notes, and an optional follow-up date.
-- Spot follow-ups due today or overdue using your local date. Applications at the offer or rejected stage keep their date without an urgency label.
+- Spot overdue follow-ups and those due today or tomorrow using your local date. Applications at the offer or rejected stage keep their date without an urgency label.
 - Track each application as Saved, Applied, Interview, Offer, or Rejected.
 - Search by company or role and filter by stage.
 - See your total applications, interviews, and offers at a glance.
@@ -66,6 +66,17 @@ Click **Refresh** to reload applications while keeping your current filters.
 The summary counts cover your whole tracker, even when filters are active.
 Click **View role** to open a saved job link. **Delete** asks for confirmation
 before removing the record; there is no undo.
+
+Follow-up dates on active applications show **Overdue**, **Today**, or
+**Tomorrow** when relevant, based on your browser's local calendar date.
+Offer and Rejected applications show the saved date without an urgency label.
+Click **Refresh** if you leave the tracker open overnight to update these labels.
+These labels are reminders inside the app; they do not send notifications.
+
+For keyboard navigation, use **Tab** and **Shift+Tab** to move between controls.
+After signing in or saving an application, focus moves to **Company** so you can
+add another application. After deleting one, focus moves to the search field;
+after signing out, it returns to **Username**.
 
 Click **Download CSV** to export all applications matching your current search
 and stage filter, including matches beyond the 100 shown in the browser. Clear
