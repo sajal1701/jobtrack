@@ -122,7 +122,7 @@ async function load() {
         application.status = newStatus;
         saved = true;
         await load();
-        notify("Application stage updated.");
+        notify(`${application.role} at ${application.company} moved to ${titleCase(newStatus)}.`);
       } catch (error) {
         select.value = application.status;
         notify(saved ? "Stage saved, but the list could not refresh. Use Refresh to reload applications." : error.message, true);

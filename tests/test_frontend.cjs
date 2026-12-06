@@ -231,6 +231,12 @@ async function main() {
     'Stage saved, but the list could not refresh. Use Refresh to reload applications.');
   failList = false;
   const applicationForm = node('application-form');
+  stageSelect.value = 'offer';
+  const successfulStageChange = stageSelect.events.change();
+  resolvePatch({ok: true, status: 200, json: async () => ({status: 'offer'})});
+  await successfulStageChange;
+  assert.equal(node('notice').textContent, 'Engineer at Private Company moved to Offer.');
+  assert.equal(node('notice').className, 'notice');
   applicationForm.values = {company: 'New Company', role: 'Engineer', follow_up_date: ''};
   const submitApplication = () => handlers['application-form:submit']({preventDefault() {}, currentTarget: applicationForm});
   focusedId = 'notes';
