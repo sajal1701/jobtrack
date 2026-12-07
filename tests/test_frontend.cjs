@@ -202,6 +202,7 @@ async function main() {
   handlers['toggle-password:click']();
   await handlers['auth-form:submit']({preventDefault() {}, currentTarget: form, submitter: {value: 'register'}});
   assert.equal(authRequests.at(-1), '/api/auth/register');
+  assert.equal(node('notice').textContent, 'Account created. You are signed in.');
   assert.equal(focusedId, 'company');
   assert.equal(password.type, 'password');
   assert.equal(node('toggle-password').attributes['aria-pressed'], 'false');

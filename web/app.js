@@ -301,7 +301,7 @@ byId("auth-form").addEventListener("submit", async (event) => {
     showAccount(user);
     byId("company").focus();
     await load();
-    notify("Signed in.");
+    notify(action === "register" ? "Account created. You are signed in." : "Signed in.");
   } catch (error) { notify(error.message, true); }
   finally {
     authPending = false;
