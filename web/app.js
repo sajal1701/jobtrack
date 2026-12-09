@@ -180,7 +180,9 @@ byId("application-form").addEventListener("submit", async (event) => {
     form.reset();
     byId("company").focus();
     await load();
-    notify("Application saved.");
+    notify(byId("search").value.trim() || byId("stage").value
+      ? "Application saved. Your filters are still active; use Clear filters if it is not visible."
+      : "Application saved.");
   } catch (error) {
     notify(saved ? "Application saved, but the list could not refresh. Use Refresh to reload applications." : error.message, true);
   }

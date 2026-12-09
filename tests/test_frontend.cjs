@@ -257,13 +257,17 @@ async function main() {
   assert.equal(node('save-button').disabled, false);
   assert.equal(node('save-button').textContent, 'Save application');
   const retriedSave = submitApplication();
+  node('stage').value = 'rejected';
   assert.equal(createRequests, 2);
   resolveCreate({ok: true, status: 201, json: async () => ({id: 2})});
   await retriedSave;
   assert.equal(applicationForm.attributes['aria-busy'], 'false');
   assert.equal(focusedId, 'company');
   assert.deepEqual(applicationForm.values, {});
-  assert.equal(node('notice').textContent, 'Application saved.');
+  assert.equal(node('notice').textContent,
+    'Application saved. Your filters are still active; use Clear filters if it is not visible.');
+  assert.equal(node('stage').value, 'rejected');
+  node('stage').value = '';
   assert.equal(node('notice').attributes.role, 'status');
   assert.equal(node('notice').attributes['aria-live'], 'polite');
   applicationForm.values = {company: 'Saved before refresh', role: 'Engineer', follow_up_date: ''};
