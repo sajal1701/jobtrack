@@ -15,3 +15,6 @@
 .account-bar{flex-wrap:wrap;gap:12px}
 #account-name{min-width:0;overflow-wrap:anywhere;flex:1 1 180px}
 .account-bar button{flex-shrink:0}
+
+/* Saved names and API errors can contain long words or URLs. */
+.notice{overflow-wrap:anywhere}
