@@ -38,7 +38,8 @@
           <label>Stage<select name="status"><option value="saved">Saved</option><option value="applied">Applied</option><option value="interview">Interview</option><option value="offer">Offer</option><option value="rejected">Rejected</option></select></label>
           <label>Job link<input name="url" type="url" maxlength="2000" pattern="[hH][tT][tT][pP][sS]?://.+" title="Use a complete http:// or https:// job link." aria-describedby="job-link-hint" placeholder="https://..."></label>
           <p id="job-link-hint" class="subtle">Optional. Use a complete http:// or https:// job link.</p>
-          <label>Follow-up date<input name="follow_up_date" type="date"></label>
+          <label>Follow-up date<input name="follow_up_date" type="date" aria-describedby="follow-up-hint"></label>
+          <p id="follow-up-hint" class="subtle">Optional. Shown on the application card with Today, Tomorrow, or Overdue labels for active applications. No notifications are sent.</p>
           <label>Notes<textarea name="notes" rows="3" maxlength="5000" placeholder="Requirements, contacts, or next steps"></textarea></label>
           <button type="submit">Save application</button>
         </form>
