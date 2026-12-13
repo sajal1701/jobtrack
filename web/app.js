@@ -295,16 +295,22 @@ byId("auth-form").addEventListener("submit", async (event) => {
   const action = event.submitter?.value === "register" ? "register" : "login";
   const buttons = form.querySelectorAll("button");
   buttons.forEach((button) => { button.disabled = true; });
+  let signedIn = false;
   try {
     const user = await request(`/api/auth/${action}`, {
       method: "POST", body: JSON.stringify(Object.fromEntries(new FormData(form))),
     });
     form.reset();
     showAccount(user);
+    signedIn = true;
     byId("company").focus();
     await load();
     notify(action === "register" ? "Account created. You are signed in." : "Signed in.");
-  } catch (error) { notify(error.message, true); }
+  } catch (error) {
+    notify(signedIn && !byId("tracker").hidden
+      ? "You are signed in, but applications could not load. Use Refresh to try again."
+      : error.message, true);
+  }
   finally {
     authPending = false;
     form.setAttribute("aria-busy", "false");

@@ -210,6 +210,14 @@ async function main() {
   assert.equal(node('auth-panel').hidden, true);
   assert.equal(node('account-name').textContent, 'Signed in as alice');
   assert.equal(node('total').textContent, 1);
+  failList = true;
+  await handlers['auth-form:submit']({preventDefault() {}, currentTarget: form, submitter: {value: 'register'}});
+  assert.equal(node('tracker').hidden, false);
+  assert.equal(node('notice').textContent,
+    'You are signed in, but applications could not load. Use Refresh to try again.');
+  assert.equal(buttons.every(button => !button.disabled), true);
+  failList = false;
+  await vm.runInContext('load()', context);
   const stageSelect = node('applications').children[0].children[0].children[1];
   stageSelect.value = 'interview';
   const failedStageChange = stageSelect.events.change();
