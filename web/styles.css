@@ -21,3 +21,8 @@
 
 /* Keep keyboard focus clear on actions as well as form fields. */
 button:focus-visible,a:focus-visible{outline:3px solid #254e40;outline-offset:3px}
+
+/* Give card actions room to tap on phones and other coarse pointers. */
+@media(pointer:coarse){
+  .card-actions a,.card-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:8px}
+}
