@@ -260,7 +260,12 @@ function setPasswordVisibility(visible) {
 function updateCapsLockHint(event) {
   byId("caps-lock-hint").hidden = !event.getModifierState?.("CapsLock");
 }
-byId("auth-password").addEventListener("keydown", updateCapsLockHint);
+byId("auth-password").addEventListener("keydown", (event) => {
+  updateCapsLockHint(event);
+  if (event.key === "Escape" && !event.isComposing && event.keyCode !== 229) {
+    setPasswordVisibility(false);
+  }
+});
 byId("auth-password").addEventListener("keyup", updateCapsLockHint);
 byId("auth-password").addEventListener("blur", () => { byId("caps-lock-hint").hidden = true; });
 

@@ -155,6 +155,14 @@ async function main() {
   assert.equal(node('toggle-password').textContent, 'Show password');
   assert.equal(node('toggle-password').attributes['aria-pressed'], 'false');
   const form = node('auth-form');
+  handlers['toggle-password:click']();
+  handlers['auth-password:keydown']({key: 'Escape', isComposing: true});
+  assert.equal(password.type, 'text');
+  handlers['auth-password:keydown']({key: 'Escape'});
+  assert.equal(password.type, 'password');
+  assert.equal(password.value, 'a-long-test-password');
+  assert.equal(node('toggle-password').attributes['aria-pressed'], 'false');
+  assert.equal(node('toggle-password').textContent, 'Show password');
   form.values = {username: 'alice', password: 'a-long-test-password'};
   deferLogin = true;
   const pendingLogin = handlers['auth-form:submit']({preventDefault() {}, currentTarget: form, submitter: {value: 'login'}});
