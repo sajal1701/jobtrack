@@ -132,7 +132,9 @@ async function load() {
     card.append(top);
     if (application.notes) card.append(element("p", application.notes, "notes"));
     const actions = element("div", undefined, "card-actions");
-    actions.append(element("span", followUpLabel(application), "subtle"));
+    const followUp = element(application.follow_up_date ? "time" : "span", followUpLabel(application), "subtle");
+    if (application.follow_up_date) followUp.setAttribute("datetime", application.follow_up_date);
+    actions.append(followUp);
     if (application.url) {
       const link = element("a", "View role ↗");
       link.setAttribute("aria-label", `View ${application.role} at ${application.company} (opens in a new tab)`);
